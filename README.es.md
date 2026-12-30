@@ -20,20 +20,22 @@ El detalle completo está en [`docs/`](docs/), empezando por [Diseño del Orácu
 
 ## Estado
 
-Fase de diseño. Hay:
+Se puede jugar. **Pruébalo: https://rafafields.github.io/pokemon-oracle/** (en inglés por defecto, con selector de español).
 
-- el diseño y las [decisiones tomadas](docs/Decisiones%20de%20dise%C3%B1o.md),
-- los 15 ejes y un primer borrador del catálogo (unas 275 entradas),
-- una propuesta del motor, con una primera calibración por simulación y problemas abiertos (ver el [motor](docs/Motor%20de%20perfil%20y%20reglas%20de%20tensi%C3%B3n.md)).
+Te da un arquetipo, las tres entradas que más dicen de ti, tus contradicciones y una de 95 clases de entrenador con su rareza. El resultado se comparte como enlace o como imagen.
 
-**Pruébalo en vivo: https://rafafields.github.io/pokemon-oracle/** (versión de pruebas, el catálogo es un borrador). También es un solo archivo que puede abrirse en local: `web/index.html`, sin servidor. Se regenera con `npm run web`. Además hay un motor y una simulación para calibrarlo:
+Queda abierto: la revisión humana completa de los textos, la revisión del inglés por un nativo y calibrar con selecciones reales (las rarezas salen de selecciones simuladas).
 
-- `data/`: ejes, Pokémon (tipos y popularidad), catálogo y tensiones en JSON. Se generan desde `docs/` con `npm run data` (necesita Python 3).
-- `src/engine.js`: el motor, una función pura sin dependencias que servirá igual en Node y en el navegador.
-- `web/`: la interfaz de pruebas, en inglés (por defecto) y español (`template.html` es la fuente; `index.html` se genera).
-- `docs/en/`: traducción al inglés del catálogo, los polos y las tensiones.
-- `sim/simulate.mjs`: simula miles de selecciones al azar para revisar el reparto de resultados. `npm run sim` (necesita Node 18 o superior).
-El catálogo es un borrador escrito con ayuda de IA, pendiente de revisión humana; en ejecución no se usa IA.
+### Dónde se ha usado IA
+
+El resultado lo calcula un algoritmo normal en tu navegador, sin IA. La IA sí ayudó a hacer el proyecto: los textos y su traducción al inglés son borradores de IA, y los 95 sprites de entrenador se hicieron con un modelo de imagen y se eligieron a mano.
+
+## Qué hay en el repositorio
+
+- `web/`: la página (`template.html` es la fuente; `index.html` se genera con `npm run web`).
+- `src/`: el motor y las clases de entrenador, funciones puras sin dependencias que funcionan igual en Node y en el navegador.
+- `data/`: ejes, Pokémon, catálogo, polos, tensiones y traducciones en JSON. Se generan desde `docs/` con `npm run data` (necesita Python 3).
+- `sim/`: simula miles de selecciones al azar para revisar el reparto de resultados. `npm run sim` (necesita Node 18 o superior).
 
 ## Documentación
 

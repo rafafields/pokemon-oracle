@@ -22,20 +22,22 @@ The design documents live in [`docs/`](docs/) and are written in **Spanish**, st
 
 ## Status
 
-Design phase. There is:
+Playable. **Try it: https://rafafields.github.io/pokemon-oracle/** (English by default, with a Spanish switch).
 
-- the design and the [decisions taken](docs/Decisiones%20de%20dise%C3%B1o.md),
-- the 15 axes and a first draft of the catalogue (about 275 entries, in Spanish and English),
-- a proposal for the engine, with a first calibration by simulation and open problems (see the [engine doc](docs/Motor%20de%20perfil%20y%20reglas%20de%20tensi%C3%B3n.md)).
+You get an archetype, the three entries that say the most about you, your contradictions and one of 95 trainer classes with its rarity. You can share the result as a link or as an image.
 
-**Try it live: https://rafafields.github.io/pokemon-oracle/** (test version, the catalogue is a draft). It is also a single file you can open locally: `web/index.html`, no server. English is the default language, with a Spanish switch. Rebuild it with `npm run web`. Also included:
+Still open: a full human review of the texts, a native review of the English, and calibration with real picks (the rarities come from simulated ones).
 
-- `data/`: axes, Pokémon (types and popularity), catalogue, poles, tensions and the English translation, as JSON. Generated from `docs/` with `npm run data` (needs Python 3).
-- `src/engine.js`: the engine, a pure function with no dependencies that works the same in Node and in the browser.
-- `web/`: the test interface (`template.html` is the source; `index.html` is generated).
-- `sim/simulate.mjs`: simulates thousands of random selections to check the spread of results. `npm run sim` (needs Node 18 or later).
+### Where AI was used
 
-The catalogue is a draft written with AI help, pending human review; no AI is used at runtime.
+The result is calculated by a plain algorithm in your browser, with no AI. AI did help to make the project: the texts and their English translation are AI drafts, and the 95 trainer sprites were made with an image model and picked by hand.
+
+## What's in the repository
+
+- `web/`: the page (`template.html` is the source; `index.html` is generated with `npm run web`).
+- `src/`: the engine and the trainer classes, pure functions with no dependencies that work the same in Node and in the browser.
+- `data/`: axes, Pokémon, catalogue, poles, tensions and translations, as JSON. Generated from `docs/` with `npm run data` (needs Python 3).
+- `sim/`: simulates thousands of random selections to check the spread of results. `npm run sim` (needs Node 18 or later).
 
 ## Documentation
 
